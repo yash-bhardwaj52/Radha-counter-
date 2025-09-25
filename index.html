@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Radha Counter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: url('jai.jpg') no-repeat center center;
+            background-size: cover;
+            font-family: 'Arial', sans-serif;
+            position: relative;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            background: rgba(255, 223, 0, 0.3);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .jai-shree {
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 2px 2px 8px black;
+            z-index: 2;
+            animation: pulse 2s infinite;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                transform: translateX(-50%) scale(1.1);
+                color: gold;
+            }
+            100% {
+                transform: translateX(-50%) scale(1);
+                color: white;
+            }
+        }
+
+        .counter-display {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: white;
+            text-shadow: 2px 2px 5px black;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .circle-btn {
+            width: 45vw;
+            height: 45vw;
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 0, 0.5);
+            border: 5px solid gold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            z-index: 2;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.35s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        .circle-btn.animate {
+            transform: scale(1.15);
+            border-color: orange;
+        }
+
+        .circle-btn span {
+            transition: transform 0.35s ease;
+            display: inline-block;
+        }
+
+        .circle-btn.animate span {
+            transform: scale(1.15);
+        }
+
+        #resetBtn {
+            margin-top: 20px;
+            padding: 10px 25px;
+            font-size: 1rem;
+            background: #ff9999;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+        /* Mobile Background */
+        @media (max-width: 480px) {
+            body {
+                background: url('mobile view.jpg') no-repeat center center;
+                background-size: cover;
+            }
+        }
+
+        /* Mobile text & button scaling */
+        @media (max-width: 400px) {
+            .jai-shree {
+                font-size: 5vw;
+                top: 3%;
+            }
+
+            .counter-display {
+                font-size: 6vw;
+                margin-bottom: 3vh;
+            }
+
+            .circle-btn {
+                width: 50vw;
+                height: 50vw;
+                font-size: 7vw;
+            }
+
+            #resetBtn {
+                font-size: 4vw;
+                padding: 2vh 5vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <div class="jai-shree">🌸Jai Shree Krishna🌸</div>
+
+    <div class="counter-display" id="counter">Count: 0</div>
+    <div class="circle-btn" id="radhaBtn"><span>Radha</span></div>
+    <button id="resetBtn">Reset</button>
+
+    <audio id="radhaAudio" src="naam jaap radha radha __ hit Shri premanand Govind Shran ji maharaj .mp4"></audio>
+
+    <script>
+        let count = localStorage.getItem("radhaCount") ? parseInt(localStorage.getItem("radhaCount")) : 0;
+        const counter = document.getElementById("counter");
+        const radhaBtn = document.getElementById("radhaBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const radhaAudio = document.getElementById("radhaAudio");
+        const radhaText = radhaBtn.querySelector("span");
+
+        counter.innerText = "Count: " + count;
+
+        function getRandomBrightColor() {
+            const colors = ["#ff0000", "#ff6600", "#ffcc00"];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        radhaBtn.addEventListener("click", () => {
+            count++;
+            counter.innerText = "Count: " + count;
+            localStorage.setItem("radhaCount", count);
+
+            radhaText.style.color = getRandomBrightColor();
+
+            radhaBtn.classList.add("animate");
+            setTimeout(() => radhaBtn.classList.remove("animate"), 350);
+
+            if (radhaAudio) {
+                radhaAudio.currentTime = 0;
+                radhaAudio.play();
+            }
+        });
+
+        resetBtn.addEventListener("click", () => {
+            count = 0;
+            counter.innerText = "Count: 0";
+            localStorage.setItem("radhaCount", count);
+
+            // Stop audio on reset
+            if (radhaAudio) {
+                radhaAudio.pause();
+                radhaAudio.currentTime = 0;
+            }
+        });
+    </script>
+</body>
+
+</html>
